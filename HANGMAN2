@@ -1,0 +1,49 @@
+words = ["apple", "banana", "pineapple", "strawberry", "mango", "guava", "peach", "kiwi", "grapes", "orange", "pistachio"]
+
+import random
+
+print("WELCOME TO HANGMAN 2\n")
+lives = 5
+arbitrary = random.choice(words)
+len_arbitrary = len(arbitrary)
+blanks = ["_"] * len_arbitrary
+letters_guess = set()
+
+while lives != 0:
+    print(f"lives: {lives}")
+    print(f"no. of letters in the word: {"".join(blanks)}")
+    print(f"guessed letters: {",".join(letters_guess)}")
+    user_guess = input("enter a letter: ")
+
+    if len(user_guess) != 1:
+        print("enter one digit only\n")
+        continue
+
+    if not user_guess.isalpha():
+        print("enter a letter only\n")
+        continue
+
+    if user_guess in letters_guess:
+        print("already guessed\n")
+        continue
+
+    letters_guess.add(user_guess)
+
+
+    if user_guess in arbitrary:
+        print("correct\n")
+        for i in range(len_arbitrary):
+            if arbitrary[i] == user_guess:
+                blanks[i] = user_guess
+
+            if "_" not in blanks:
+                print(f"YOU WON;SHOVE IT UP YO ASS, the word was {arbitrary}")
+                exit()
+
+    else:
+        print("incorrect\n")
+        lives -= 1
+
+else:
+    print("out of lives\nGAME OVER")
+    exit()
